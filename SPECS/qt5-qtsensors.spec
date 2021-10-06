@@ -4,8 +4,8 @@
 
 Summary: Qt5 - Sensors component
 Name:    qt5-%{qt_module}
-Version: 5.12.5
-Release: 1%{?dist}
+Version: 5.15.2
+Release: 2%{?dist}
 
 # See LGPL_EXCEPTIONS.txt, LICENSE.GPL3, respectively, for exception details
 License: LGPLv2 with exceptions or GPLv3 with exceptions
@@ -92,7 +92,7 @@ popd
 %ldconfig_scriptlets
 
 %files
-%license LICENSE.GPL* LICENSE.LGPL*
+%license LICENSE.GPL*
 %{_qt5_libdir}/libQt5Sensors.so.5*
 %{_qt5_plugindir}/sensorgestures/
 %{_qt5_plugindir}/sensors/
@@ -117,6 +117,14 @@ popd
 %endif
 
 %changelog
+* Wed Apr 28 2021 Jan Grulich <jgrulich@redhat.com> - 5.15.2-2
+- Rebuild (binutils)
+  Resolves: bz#1930052
+
+* Mon Apr 05 2021 Jan Grulich <jgrulich@redhat.com> - 5.15.2-1
+- 5.15.2
+  Resolves: bz#1930052
+
 * Mon Nov 18 2019 Jan Grulich <jgrulich@redhat.com> - 5.12.5-1
 - 5.12.5
   Resolves: bz#1733148

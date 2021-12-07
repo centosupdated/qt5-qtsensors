@@ -5,7 +5,7 @@
 Summary: Qt5 - Sensors component
 Name:    qt5-%{qt_module}
 Version: 5.15.2
-Release: 6%{?dist}
+Release: 7%{?dist}
 
 # See LGPL_EXCEPTIONS.txt, LICENSE.GPL3, respectively, for exception details
 License: LGPLv2 with exceptions or GPLv3 with exceptions
@@ -21,6 +21,9 @@ BuildRequires: qt5-qtbase-devel >= %{version}
 BuildRequires: qt5-qtbase-private-devel
 %{?_qt5:Requires: %{_qt5}%{?_isa} = %{_qt5_version}}
 BuildRequires: qt5-qtdeclarative-devel
+
+# provides a plugin that can use iio-sensor-proxy
+Recommends: iio-sensor-proxy
 
 %description
 The Qt Sensors API provides access to sensor hardware via QML and C++
@@ -110,6 +113,11 @@ popd
 %endif
 
 %changelog
+* Wed Sep 08 2021 Jan Grulich <jgrulich@redhat.com> - 5.15.2-7
+- Sync with Fedora
+  - add recommends: iio-sensor-proxy
+  Resolves: bz#1971438
+
 * Tue Aug 10 2021 Mohan Boddu <mboddu@redhat.com> - 5.15.2-6
 - Rebuilt for IMA sigs, glibc 2.34, aarch64 flags
   Related: rhbz#1991688
